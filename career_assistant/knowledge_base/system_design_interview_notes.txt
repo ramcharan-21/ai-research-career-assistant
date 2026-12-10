@@ -1,0 +1,18 @@
+System Design and Technical Interview Notes
+
+1. API & Backend Architecture
+- Use stateless application servers behind a layer-7 load balancer for horizontal scaling.
+- Offload long-running embedding or document ingestion jobs to background workers with idempotent content-hash deduplication.
+- Apply rate limiting, request timeouts, and structured error handling so downstream vector store or LLM failures degrade gracefully.
+
+2. Vector Search Performance & Trade-offs
+- Cosine similarity on L2-normalized embeddings avoids magnitude bias across documents of varying lengths.
+- Hierarchical Navigable Small World (HNSW) indexes deliver sub-10ms approximate nearest-neighbor lookup for millions of vectors, trading a small amount of memory for high recall.
+- Keep chunk metadata compact so filtered queries in ChromaDB remain fast.
+
+3. Behavioral Interview Preparation (STAR Method)
+- Situation: Briefly state the engineering context and constraints.
+- Task: Clarify your specific ownership and target metric.
+- Action: Detail the technical decisions, trade-offs, and implementation steps you executed.
+- Result: Share concrete outcomes such as p95 latency reduction, accuracy improvement, or cost savings.
+

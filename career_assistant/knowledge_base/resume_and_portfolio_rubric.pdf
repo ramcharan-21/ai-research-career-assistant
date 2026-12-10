@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 638 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+16 TL
+(AI & ML Resume and Portfolio Evaluation Rubric) Tj
+T* (1. Impact Quantification: Replace vague duties with measurable engineering outcomes,) Tj
+T* (such as reducing retrieval p95 latency from 420ms to 65ms or raising Recall@5 by 18%.) Tj
+T* (2. Project Documentation: Every GitHub repository should include architecture diagrams,) Tj
+T* (clear setup instructions, reproducible evaluation scripts, and failure mode analysis.) Tj
+T* (3. Keyword Accuracy: Only list frameworks and tools \\(PyTorch, FastAPI, ChromaDB, ADK\\)) Tj
+T* (that you can defend in live technical interviews and code walkthroughs.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000930 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1000
+%%EOF

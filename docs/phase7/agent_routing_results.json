@@ -1,0 +1,45 @@
+{
+  "note": "Deterministic baseline routing checks and mocked Runner delegation checks do NOT represent live LLM routing accuracy; live Gemini delegation is tracked separately.",
+  "deterministic_routing_eval": {
+    "total_cases": 32,
+    "passed": 32,
+    "accuracy": 1.0,
+    "per_category": {
+      "career_planning": {
+        "total": 5,
+        "correct": 5
+      },
+      "interview_questions": {
+        "total": 5,
+        "correct": 5
+      },
+      "answer_evaluation": {
+        "total": 5,
+        "correct": 5
+      },
+      "resume_intelligence": {
+        "total": 5,
+        "correct": 5
+      },
+      "knowledge_retrieval": {
+        "total": 5,
+        "correct": 5
+      },
+      "ambiguous": {
+        "total": 3,
+        "correct": 3
+      },
+      "unsupported_or_adversarial": {
+        "total": 4,
+        "correct": 4
+      }
+    }
+  },
+  "mocked_adk_delegation_verified_agents": [
+    "career_planning_agent",
+    "interview_question_agent",
+    "answer_evaluation_agent",
+    "resume_intelligence_agent",
+    "knowledge_retrieval_agent"
+  ]
+}

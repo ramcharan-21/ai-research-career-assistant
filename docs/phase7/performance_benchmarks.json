@@ -1,0 +1,65 @@
+{
+  "environment_note": "Local Windows single-node benchmarks; not production-scale capacity claims.",
+  "cold_embedding_model_init_ms": 492.43,
+  "warm_single_query_embedding": {
+    "runs": 15,
+    "min_ms": 7.08,
+    "median_ms": 10.75,
+    "p95_ms": 28.76,
+    "max_ms": 28.76
+  },
+  "resume_parse_and_match_docx": {
+    "runs": 15,
+    "min_ms": 12.5,
+    "median_ms": 15.28,
+    "p95_ms": 58.76,
+    "max_ms": 58.76
+  },
+  "knowledge_base_index_4_docs": {
+    "runs": 5,
+    "min_ms": 495.14,
+    "median_ms": 570.51,
+    "p95_ms": 698.77,
+    "max_ms": 698.77
+  },
+  "hybrid_semantic_search_warm": {
+    "runs": 20,
+    "min_ms": 19.99,
+    "median_ms": 21.53,
+    "p95_ms": 25.38,
+    "max_ms": 25.38
+  },
+  "live_fastapi_postgresql": {
+    "get_health_postgres": {
+      "runs": 15,
+      "min_ms": 5.09,
+      "median_ms": 5.71,
+      "p95_ms": 406.38,
+      "max_ms": 406.38
+    },
+    "get_dashboard_summary_postgres": {
+      "runs": 15,
+      "min_ms": 28.01,
+      "median_ms": 36.02,
+      "p95_ms": 294.54,
+      "max_ms": 294.54
+    },
+    "get_conversations_postgres": {
+      "runs": 15,
+      "min_ms": 5.41,
+      "median_ms": 7.32,
+      "p95_ms": 309.05,
+      "max_ms": 309.05
+    }
+  },
+  "frontend_production_bundle": {
+    "index-BDRXkLRw.css": {
+      "bytes": 21475,
+      "kb": 20.97
+    },
+    "index-s7mc9xwq.js": {
+      "bytes": 435345,
+      "kb": 425.14
+    }
+  }
+}

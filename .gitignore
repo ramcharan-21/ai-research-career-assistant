@@ -1,0 +1,37 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node & frontend builds
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Secrets & local environment files (NEVER commit)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.docker.example
+!backend/.env.example
+
+# Local databases, caches & user-uploaded private data
+*.db
+*.sqlite
+*.sqlite3
+backend_storage/
+career_assistant/.adk/
+career_assistant/vector_store/
+postgres_backups/
+backups/
+*.dump
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+

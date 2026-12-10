@@ -1,0 +1,33 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "chunk_size": 500,
+  "chunk_overlap": 100,
+  "baseline_semantic": {
+    "total_queries": 32,
+    "answerable_queries": 28,
+    "top_k": 3,
+    "min_similarity": 0.0,
+    "precision_at_k": 0.6786,
+    "recall_at_k": 0.9583,
+    "mrr": 0.9821,
+    "hit_rate_at_k": 1.0,
+    "unanswerable_rejection_rate": 0.75,
+    "citation_integrity_rate": 1.0,
+    "median_latency_ms": 115.72,
+    "p95_latency_ms": 149.25
+  },
+  "improved_hybrid": {
+    "total_queries": 32,
+    "answerable_queries": 28,
+    "top_k": 3,
+    "min_similarity": 0.15,
+    "precision_at_k": 0.7024,
+    "recall_at_k": 0.9702,
+    "mrr": 1.0,
+    "hit_rate_at_k": 1.0,
+    "unanswerable_rejection_rate": 0.75,
+    "citation_integrity_rate": 1.0,
+    "median_latency_ms": 96.04,
+    "p95_latency_ms": 138.72
+  }
+}

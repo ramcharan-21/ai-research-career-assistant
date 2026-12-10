@@ -1,0 +1,263 @@
+{
+  "summary": {
+    "total_fixtures": 8,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "total_tp": 63,
+    "total_fp": 0,
+    "total_fn": 0
+  },
+  "fixtures": [
+    {
+      "fixture": "fresher",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted_skills": [
+        "Docker",
+        "FastAPI",
+        "Git",
+        "PostgreSQL",
+        "Python",
+        "REST APIs",
+        "SQL"
+      ],
+      "expected_skills": [
+        "Docker",
+        "FastAPI",
+        "Git",
+        "PostgreSQL",
+        "Python",
+        "REST APIs",
+        "SQL"
+      ],
+      "keyword_coverage_pct": 100.0,
+      "weighted_match_score": 80.0,
+      "experience_alignment": "unspecified",
+      "relevant_projects": [
+        "Campus Transit Tracker | Python, FastAPI, Docker"
+      ]
+    },
+    {
+      "fixture": "experienced_swe",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted_skills": [
+        "AWS",
+        "CI/CD",
+        "Docker",
+        "Go",
+        "GraphQL",
+        "Java",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python",
+        "Redis",
+        "Spring Boot"
+      ],
+      "expected_skills": [
+        "AWS",
+        "CI/CD",
+        "Docker",
+        "Go",
+        "GraphQL",
+        "Java",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python",
+        "Redis",
+        "Spring Boot"
+      ],
+      "keyword_coverage_pct": 100.0,
+      "weighted_match_score": 80.0,
+      "experience_alignment": "meets_requirement",
+      "relevant_projects": [
+        "Distributed Rate Limiter"
+      ]
+    },
+    {
+      "fixture": "ai_ml_engineer",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted_skills": [
+        "ChromaDB",
+        "FAISS",
+        "FastAPI",
+        "Gemini API",
+        "Google ADK",
+        "Hugging Face",
+        "Large Language Models",
+        "PyTorch",
+        "Python",
+        "RAG",
+        "Scikit-learn",
+        "Sentence Transformers",
+        "TensorFlow"
+      ],
+      "expected_skills": [
+        "ChromaDB",
+        "FAISS",
+        "FastAPI",
+        "Gemini API",
+        "Google ADK",
+        "Hugging Face",
+        "Large Language Models",
+        "PyTorch",
+        "Python",
+        "RAG",
+        "Scikit-learn",
+        "Sentence Transformers",
+        "TensorFlow"
+      ],
+      "keyword_coverage_pct": 100.0,
+      "weighted_match_score": 80.0,
+      "experience_alignment": "meets_requirement",
+      "relevant_projects": [
+        "Clinical RAG Assistant"
+      ]
+    },
+    {
+      "fixture": "fullstack_developer",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted_skills": [
+        "CSS",
+        "Docker",
+        "Git",
+        "JavaScript",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "React",
+        "Tailwind CSS",
+        "TypeScript"
+      ],
+      "expected_skills": [
+        "CSS",
+        "Docker",
+        "Git",
+        "JavaScript",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "React",
+        "Tailwind CSS",
+        "TypeScript"
+      ],
+      "keyword_coverage_pct": 100.0,
+      "weighted_match_score": 80.0,
+      "experience_alignment": "unspecified",
+      "relevant_projects": [
+        "SaaS Billing Portal"
+      ]
+    },
+    {
+      "fixture": "data_analyst",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted_skills": [
+        "Airflow",
+        "NumPy",
+        "Pandas",
+        "Power BI",
+        "Python",
+        "R",
+        "SQL",
+        "Tableau"
+      ],
+      "expected_skills": [
+        "Airflow",
+        "NumPy",
+        "Pandas",
+        "Power BI",
+        "Python",
+        "R",
+        "SQL",
+        "Tableau"
+      ],
+      "keyword_coverage_pct": 83.33,
+      "weighted_match_score": 83.33,
+      "experience_alignment": "unspecified",
+      "relevant_projects": [
+        "Revenue Churn Dashboard"
+      ]
+    },
+    {
+      "fixture": "missing_sections",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted_skills": [
+        "Git",
+        "Pandas",
+        "Python",
+        "SQL",
+        "Scikit-learn"
+      ],
+      "expected_skills": [
+        "Git",
+        "Pandas",
+        "Python",
+        "SQL",
+        "Scikit-learn"
+      ],
+      "keyword_coverage_pct": 50.0,
+      "weighted_match_score": 50.0,
+      "experience_alignment": "unspecified",
+      "relevant_projects": []
+    },
+    {
+      "fixture": "unconventional_headings",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted_skills": [
+        "C",
+        "C++",
+        "Pytest",
+        "Python",
+        "Rust"
+      ],
+      "expected_skills": [
+        "C",
+        "C++",
+        "Pytest",
+        "Python",
+        "Rust"
+      ],
+      "keyword_coverage_pct": 75.0,
+      "weighted_match_score": 75.0,
+      "experience_alignment": "unspecified",
+      "relevant_projects": [
+        "Telemetry Engine"
+      ]
+    },
+    {
+      "fixture": "false_match_guard",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted_skills": [
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "React"
+      ],
+      "expected_skills": [
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "React"
+      ],
+      "keyword_coverage_pct": 100.0,
+      "weighted_match_score": 100.0,
+      "experience_alignment": "unspecified",
+      "relevant_projects": []
+    }
+  ]
+}

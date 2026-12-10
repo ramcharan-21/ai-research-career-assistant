@@ -1,0 +1,25 @@
+{
+  "live_gemini_requests_executed": 2,
+  "live_interview_answer_evaluation": {
+    "session_id": "771039c0-4e75-4fc6-b53e-1d48556700ab",
+    "score": 5,
+    "has_advisory_notice": true,
+    "strengths_count": 2,
+    "missing_points_count": 3,
+    "improvements_count": 3,
+    "has_suggested_answer": true,
+    "feedback_preview": "The candidate's answer correctly defines vector similarity and accurately contrasts HNSW and IVFFlat index types in pgvector. However, it is incomplete and lacks practical engineering depth regarding how to design a scalable pipeline for mi"
+  },
+  "live_adk_coordinator_routing": {
+    "conversation_id": "e10e552d-d8ca-4424-9da2-66ab0dd37dc7",
+    "prompt": "Give me a concise 3-step learning roadmap for PostgreSQL and FastAPI.",
+    "routed_agent": "career_planning_agent",
+    "response_preview": "Here is a concise 3-step learning roadmap to master PostgreSQL and FastAPI:\n\n### **Step 1: PostgreSQL Fundamentals & Database Design**\n* **What to learn:** Core SQL queries (`SELECT`, `INSERT`, `UPDATE`, `DELETE`), joins, indexing, constrai",
+    "passed": true
+  },
+  "cross_account_isolation_reverified": {
+    "alice_private_hits": 1,
+    "bob_private_hits": 0,
+    "bob_access_alice_interview_status": 404
+  }
+}
