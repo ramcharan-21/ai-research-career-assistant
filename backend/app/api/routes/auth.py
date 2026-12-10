@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
 from backend.app.api.deps import get_current_user
-from backend.app.core.exceptions import AuthenticationError, ConflictError
-from backend.app.core.rate_limit import limit_auth_requests
+from backend.app.core.config import get_settings
+from backend.app.core.exceptions import AuthenticationError, ConflictError, RateLimitError
+from backend.app.core.rate_limit import limit_auth_requests, limit_register_requests
 from backend.app.core.security import create_access_token, hash_password, verify_password
 from backend.app.db.models import User, UserProfile
 from backend.app.db.session import get_db
@@ -26,14 +27,23 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
     "/register",
     response_model=TokenResponse,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[Depends(limit_auth_requests)],
+    dependencies=[Depends(limit_register_requests)],
 )
 def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> TokenResponse:
     """Register a new user account with bcrypt password hashing and JWT issuance."""
+    settings = get_settings()
     normalized_email = payload.email.strip().lower()
     existing = db.scalar(select(User).where(User.email == normalized_email))
     if existing:
         raise ConflictError("An account with this email already exists.")
+
+    if settings.max_registered_users > 0:
+        user_count = db.scalar(select(func.count()).select_from(User)) or 0
+        if user_count >= settings.max_registered_users:
+            raise RateLimitError(
+                "Public registration capacity limit reached. Please contact the administrator.",
+                retry_after_seconds=3600,
+            )
 
     user = User(
         email=normalized_email,

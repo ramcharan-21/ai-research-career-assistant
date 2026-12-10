@@ -56,7 +56,11 @@ class Settings(BaseSettings):
     max_upload_size_bytes: int = 10 * 1024 * 1024  # 10 MB
     max_json_body_bytes: int = 1 * 1024 * 1024  # 1 MB
     auth_rate_limit_per_minute: int = 20
+    register_daily_limit_per_ip: int = 10
+    max_registered_users: int = 250
     ai_rate_limit_per_minute: int = 30
+    ai_daily_limit_per_user: int = 50
+    ai_global_daily_limit: int = 300
     storage_root: Path = PROJECT_ROOT / "backend_storage"
 
     @field_validator("database_url")

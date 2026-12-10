@@ -255,3 +255,57 @@ def test_prompt_injection_and_trivial_interview_answer_guard(
     assert ans.json()["score"] == 1
     assert "advisory notice" in ans.json()["evaluation_feedback"].lower()
 
+
+def test_per_user_global_ai_limits_and_registration_abuse_protection(
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    settings = get_settings()
+    rate_limiter.reset()
+
+    # Registration abuse protection: daily IP limit + max registered users cap
+    monkeypatch.setattr(settings, "register_daily_limit_per_ip", 2)
+    monkeypatch.setattr(settings, "max_registered_users", 20)
+    headers_u1 = _register_headers(client, "quota1@example.com")
+    headers_u2 = _register_headers(client, "quota2@example.com")
+
+    ip_blocked = client.post(
+        "/api/auth/register",
+        json={"email": "quota3@example.com", "password": "StrongPassword#2026", "full_name": "Spam"},
+    )
+    assert ip_blocked.status_code == 429
+    assert "Daily registration limit" in ip_blocked.json()["error"]["message"]
+
+    rate_limiter.reset()
+    monkeypatch.setattr(settings, "register_daily_limit_per_ip", 20)
+    monkeypatch.setattr(settings, "max_registered_users", 2)
+    cap_blocked = client.post(
+        "/api/auth/register",
+        json={"email": "quota4@example.com", "password": "StrongPassword#2026", "full_name": "OverCap"},
+    )
+    assert cap_blocked.status_code == 429
+    assert "capacity" in cap_blocked.json()["error"]["message"].lower()
+
+    # Per-user daily AI limit vs global daily AI circuit breaker
+    async def mock_ask(*_args, **_kwargs):
+        return "Mocked answer", [{"source": "doc.md", "chunk_index": 0, "score": 0.9}], "knowledge_retrieval_agent"
+
+    monkeypatch.setattr("backend.app.services.rag_service.agent_service.run_prompt", mock_ask)
+    monkeypatch.setattr(settings, "ai_rate_limit_per_minute", 20)
+    monkeypatch.setattr(settings, "ai_daily_limit_per_user", 2)
+    monkeypatch.setattr(settings, "ai_global_daily_limit", 3)
+    rate_limiter.reset()
+
+    assert client.post("/api/knowledge/ask", headers=headers_u1, json={"question": "q1"}).status_code == 200
+    assert client.post("/api/knowledge/ask", headers=headers_u1, json={"question": "q2"}).status_code == 200
+    u1_daily_block = client.post("/api/knowledge/ask", headers=headers_u1, json={"question": "q3"})
+    assert u1_daily_block.status_code == 429
+    assert "Daily personal AI" in u1_daily_block.json()["error"]["message"]
+
+    # User 2 consumes remaining 1 global slot, then hits global cap despite having personal quota left
+    assert client.post("/api/knowledge/ask", headers=headers_u2, json={"question": "q4"}).status_code == 200
+    global_block = client.post("/api/knowledge/ask", headers=headers_u2, json={"question": "q5"})
+    assert global_block.status_code == 429
+    assert "Global daily AI" in global_block.json()["error"]["message"]
+
+
