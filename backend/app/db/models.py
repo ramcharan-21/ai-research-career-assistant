@@ -309,3 +309,17 @@ class LearningMilestone(Base):
 
     roadmap: Mapped["CareerRoadmap"] = relationship(back_populates="milestones")
 
+
+class UsageQuotaEvent(Base):
+    """Persistent quota audit records for daily AI usage and registration abuse limits."""
+
+    __tablename__ = "usage_quota_events"
+    __table_args__ = (
+        Index("ix_quota_scope_actor_created", "scope", "actor_key", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    scope: Mapped[str] = mapped_column(String(32), nullable=False)
+    actor_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+

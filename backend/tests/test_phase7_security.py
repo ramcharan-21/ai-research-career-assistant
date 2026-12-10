@@ -298,12 +298,17 @@ def test_per_user_global_ai_limits_and_registration_abuse_protection(
 
     assert client.post("/api/knowledge/ask", headers=headers_u1, json={"question": "q1"}).status_code == 200
     assert client.post("/api/knowledge/ask", headers=headers_u1, json={"question": "q2"}).status_code == 200
+
+    # Simulate backend process restart: clear RAM buckets while preserving DB quota history
+    rate_limiter.clear_memory_only()
+
     u1_daily_block = client.post("/api/knowledge/ask", headers=headers_u1, json={"question": "q3"})
     assert u1_daily_block.status_code == 429
     assert "Daily personal AI" in u1_daily_block.json()["error"]["message"]
 
-    # User 2 consumes remaining 1 global slot, then hits global cap despite having personal quota left
+    # User 2 consumes remaining 1 global slot, then hits global cap even after another RAM clear
     assert client.post("/api/knowledge/ask", headers=headers_u2, json={"question": "q4"}).status_code == 200
+    rate_limiter.clear_memory_only()
     global_block = client.post("/api/knowledge/ask", headers=headers_u2, json={"question": "q5"})
     assert global_block.status_code == 429
     assert "Global daily AI" in global_block.json()["error"]["message"]

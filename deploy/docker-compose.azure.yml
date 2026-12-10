@@ -1,0 +1,80 @@
+services:
+  backend:
+    image: ghcr.io/ramcharan-21/ai-research-career-assistant-backend:latest
+    restart: unless-stopped
+    env_file:
+      - ../.env.docker
+    environment:
+      ENVIRONMENT: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      RUN_MIGRATIONS: "true"
+      WEB_CONCURRENCY: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      MALLOC_ARENA_MAX: "2"
+      STORAGE_ROOT: /app/data/storage
+      SHARED_VECTOR_STORE_DIR: /app/data/shared_vector_store
+      HF_HOME: /app/data/hf_cache
+    mem_limit: 850m
+    memswap_limit: 2048m
+    volumes:
+      - app_storage:/app/data/storage
+      - shared_vector_store:/app/data/shared_vector_store
+      - hf_cache:/app/data/hf_cache
+    networks:
+      - career_internal
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 35s
+
+  frontend:
+    image: ghcr.io/ramcharan-21/ai-research-career-assistant-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 96m
+    networks:
+      - career_internal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      frontend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    mem_limit: 96m
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - career_internal
+
+volumes:
+  app_storage:
+  shared_vector_store:
+  hf_cache:
+  caddy_data:
+  caddy_config:
+
+networks:
+  career_internal:
+    driver: bridge
+

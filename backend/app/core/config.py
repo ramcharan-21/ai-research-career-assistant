@@ -58,9 +58,9 @@ class Settings(BaseSettings):
     auth_rate_limit_per_minute: int = 20
     register_daily_limit_per_ip: int = 10
     max_registered_users: int = 250
-    ai_rate_limit_per_minute: int = 30
-    ai_daily_limit_per_user: int = 50
-    ai_global_daily_limit: int = 300
+    ai_rate_limit_per_minute: int = 10
+    ai_daily_limit_per_user: int = 25
+    ai_global_daily_limit: int = 200
     storage_root: Path = PROJECT_ROOT / "backend_storage"
 
     @field_validator("database_url")

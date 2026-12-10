@@ -53,9 +53,10 @@ def test_postgresql_config_validation_and_ddl_compilation() -> None:
         str(CreateTable(table).compile(dialect=dialect))
         for table in Base.metadata.sorted_tables
     ]
-    assert len(ddl_statements) == 11
+    assert len(ddl_statements) == 12
     assert any("CREATE TABLE users" in stmt for stmt in ddl_statements)
     assert any("CREATE TABLE learning_milestones" in stmt for stmt in ddl_statements)
+    assert any("CREATE TABLE usage_quota_events" in stmt for stmt in ddl_statements)
 
 
 def test_health_and_auth_security(client: TestClient, db_session: Session) -> None:
