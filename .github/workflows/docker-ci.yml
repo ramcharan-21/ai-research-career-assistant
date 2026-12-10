@@ -38,32 +38,32 @@ jobs:
 
       - name: Generate disposable CI Docker environment file
         run: |
-          cp .env.docker.example .env.ci
-          sed -i "s|replace-with-strong-postgres-password|ci_pg_superuser_pw_32chars_min|g" .env.ci
-          sed -i "s|replace-with-strong-app-db-password|ci_app_db_pw_32chars_minimum|g" .env.ci
-          sed -i "s|replace-with-at-least-32-character-random-hex-secret|ci_jwt_secret_key_that_is_over_32_characters_long_12345|g" .env.ci
-          sed -i "s|replace-with-your-gemini-api-key|ci-dummy-gemini-key-not-used-in-smoke-test|g" .env.ci
+          cp .env.docker.example .env.docker
+          sed -i "s|replace-with-strong-postgres-password|ci_pg_superuser_pw_32chars_min|g" .env.docker
+          sed -i "s|replace-with-strong-app-db-password|ci_app_db_pw_32chars_minimum|g" .env.docker
+          sed -i "s|replace-with-at-least-32-character-random-hex-secret|ci_jwt_secret_key_that_is_over_32_characters_long_12345|g" .env.docker
+          sed -i "s|replace-with-your-gemini-api-key|ci-dummy-gemini-key-not-used-in-smoke-test|g" .env.docker
 
       - name: Validate Docker Compose configuration
-        run: docker compose --env-file .env.ci config -q
+        run: docker compose --env-file .env.docker config -q
 
       - name: Build backend and frontend Docker images
-        run: docker compose --env-file .env.ci build
+        run: docker compose --env-file .env.docker build
 
       - name: Start stack and wait for all health checks
-        run: docker compose --env-file .env.ci up -d --wait
+        run: docker compose --env-file .env.docker up -d --wait
 
       - name: Verify Nginx, API health, and database connectivity
         run: |
-          docker compose --env-file .env.ci ps
+          docker compose --env-file .env.docker ps
           curl -fsS http://127.0.0.1:8080/nginx-health
           curl -fsS http://127.0.0.1:8080/api/health
-          docker compose --env-file .env.ci exec -T backend alembic current
+          docker compose --env-file .env.docker exec -T backend sh -c "cd /app/backend && alembic current"
 
       - name: Dump container logs on failure
         if: failure()
-        run: docker compose --env-file .env.ci logs --tail=100
+        run: docker compose --env-file .env.docker logs --tail=100
 
       - name: Tear down disposable CI containers and volumes
         if: always()
-        run: docker compose --env-file .env.ci down -v
+        run: docker compose --env-file .env.docker down -v
