@@ -1,0 +1,49 @@
+name: Azure Credit Expiration Reminder
+
+on:
+  schedule:
+    # Daily check at 04:00 UTC (09:30 IST)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-expiration-window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check Azure for Students expiration milestones (Dec 10, 2027)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import datetime, os, subprocess
+
+          today = datetime.date.today()
+          milestones = {
+              datetime.date(2027, 9, 10): ("90-Day Advance Review", "Review Azure for Students remaining credit balance and verify off-Azure backup restore."),
+              datetime.date(2027, 11, 10): ("30-Day Advance Warning", "Export fresh PostgreSQL + ChromaDB + document backups and prepare migration if not renewing student status."),
+              datetime.date(2027, 12, 3): ("7-Day Advance Warning", "Final 7-day window before December 10, 2027 Azure credit expiration. Download all backups locally (never commit to GitHub)."),
+              datetime.date(2027, 12, 9): ("FINAL 24-Hour Expiration Warning", "Azure for Students credits expire tomorrow (2027-12-10). Deallocate/delete Azure resources safely; NEVER convert to Pay-As-You-Go."),
+          }
+
+          if today in milestones:
+              label, body = milestones[today]
+              title = f"[Azure Expiration Guard] {label} ({today.isoformat()})"
+              subprocess.run(
+                  [
+                      "gh", "issue", "create",
+                      "--repo", os.environ["GITHUB_REPOSITORY"],
+                      "--title", title,
+                      "--body", f"{body}\n\nSee `AZURE_FINANCIAL_SAFETY_POLICY.md` for backup and safe shutdown commands.",
+                  ],
+                  check=True,
+              )
+          else:
+              print(f"Today ({today.isoformat()}) is outside expiration alert dates.")
+          EOF
+
